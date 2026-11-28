@@ -132,11 +132,11 @@ Each gets linked here once it has a working demo, not before.
 
 ### Recently active repos
 <!-- REPOS:START -->
+- **[cp-clone](https://github.com/1Ash0/cp-clone)** · `C`
 - **[DnA-ICC](https://github.com/1Ash0/DnA-ICC)** · `Python`
 - **[mcp-226-docstring-eval](https://github.com/1Ash0/mcp-226-docstring-eval)** · `Python`
 - **[assay](https://github.com/1Ash0/assay)** · `TypeScript`<br/><sub>Can you trust your coding agent’s telemetry? assay audits Claude Code…</sub>
 - **[surfacelab](https://github.com/1Ash0/surfacelab)** · `Python`
-- **[canary](https://github.com/1Ash0/canary)** · `Python`
 <!-- REPOS:END -->
 
 </td>
@@ -144,19 +144,19 @@ Each gets linked here once it has a working demo, not before.
 
 ### Latest commits
 <!-- COMMITS:START -->
+- [`5ceae37`](https://github.com/1Ash0/cp-clone/commit/5ceae37dea0794f9e8445dfe4c1381441a880b67) repo: remove the Zone.Identifier files and ignore them <sub>· cp-clone · 28 Nov 2026</sub>
+- [`bc0cdf2`](https://github.com/1Ash0/cp-clone/commit/bc0cdf29b099122d7afed53e05841e85366db2a0) review: migrate scenario waits for the job to be running be… <sub>· cp-clone · 28 Nov 2026</sub>
+- [`f91c17a`](https://github.com/1Ash0/cp-clone/commit/f91c17a0be673ea6c99bbb6c00c57ec86525daa3) review: made_room was never initialised, so placements coul… <sub>· cp-clone · 28 Nov 2026</sub>
+- [`d9b79d9`](https://github.com/1Ash0/cp-clone/commit/d9b79d9ad46af069bebe70f16443da94e163dbeb) review: the worker reads job files without following symlin… <sub>· cp-clone · 28 Nov 2026</sub>
+- [`9da1ef3`](https://github.com/1Ash0/cp-clone/commit/9da1ef3dc6cfeb499808620d92bdd680d8995dda) step 20: migrate scenario also removes job 2's directory <sub>· cp-clone · 28 Nov 2026</sub>
 - [`4a17a18`](https://github.com/1Ash0/DnA-ICC/commit/4a17a18a6c3e06c2934ea406dda299e430846cba) Re-record demo video as one continuous take with natural na… <sub>· DnA-ICC · 13 Nov 2026</sub>
-- [`9b8f87d`](https://github.com/1Ash0/DnA-ICC/commit/9b8f87dccc5f1ad2cd9f8a0a5c15a8eb07056e20) Burn narration captions into 45.mp4; add 45.srt <sub>· DnA-ICC · 13 Nov 2026</sub>
-- [`7de666a`](https://github.com/1Ash0/DnA-ICC/commit/7de666a2d01c8cb1fa3a8d42e8594110ef0e1f9e) Add demo video 45.mp4 <sub>· DnA-ICC · 13 Nov 2026</sub>
-- [`5d3062f`](https://github.com/1Ash0/DnA-ICC/commit/5d3062fd7a8db23357c0098efffe72042f36a737) Rename matches form field to match_count; add update-path t… <sub>· DnA-ICC · 13 Nov 2026</sub>
-- [`0d9dae3`](https://github.com/1Ash0/DnA-ICC/commit/0d9dae3892f10288ab5b43c5af5c9813d7cce229) Phase 4: ICC rankings MySQL schema, populate data, Flask ap… <sub>· DnA-ICC · 12 Nov 2026</sub>
-- [`77a17c5`](https://github.com/1Ash0/mcp-226-docstring-eval/commit/77a17c56ebe21b0dbd7b8077149f3bd16a937ce8) Data for modelcontextprotocol/python-sdk#226 docstring-form… <sub>· mcp-226-docstring-eval · 06 Nov 2026</sub>
 <!-- COMMITS:END -->
 
 </td>
 </tr>
 </table>
 
-<sub>Last refreshed: <!-- UPDATED:START -->28 Nov 2026, 15:00 UTC<!-- UPDATED:END --></sub>
+<sub>Last refreshed: <!-- UPDATED:START -->28 Nov 2026, 23:20 UTC<!-- UPDATED:END --></sub>
 
 ---
 
