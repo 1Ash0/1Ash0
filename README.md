@@ -133,9 +133,9 @@ Each gets linked here once it has a working demo, not before.
 ### Recently active repos
 <!-- REPOS:START -->
 - **[cp-clone](https://github.com/1Ash0/cp-clone)** · `C`
+- **[assay](https://github.com/1Ash0/assay)** · `TypeScript`<br/><sub>Can you trust your coding agent’s telemetry? assay audits Claude Code…</sub>
 - **[DnA-ICC](https://github.com/1Ash0/DnA-ICC)** · `Python`
 - **[mcp-226-docstring-eval](https://github.com/1Ash0/mcp-226-docstring-eval)** · `Python`
-- **[assay](https://github.com/1Ash0/assay)** · `TypeScript`<br/><sub>Can you trust your coding agent’s telemetry? assay audits Claude Code…</sub>
 - **[surfacelab](https://github.com/1Ash0/surfacelab)** · `Python`
 <!-- REPOS:END -->
 
@@ -144,11 +144,11 @@ Each gets linked here once it has a working demo, not before.
 
 ### Latest commits
 <!-- COMMITS:START -->
+- [`9d3b3b0`](https://github.com/1Ash0/cp-clone/commit/9d3b3b0ce274bc6d32d44bea68f5f263881b66dd) review: the job no longer inherits the worker's descriptors… <sub>· cp-clone · 01 Dec 2026</sub>
 - [`5ceae37`](https://github.com/1Ash0/cp-clone/commit/5ceae37dea0794f9e8445dfe4c1381441a880b67) repo: remove the Zone.Identifier files and ignore them <sub>· cp-clone · 28 Nov 2026</sub>
 - [`bc0cdf2`](https://github.com/1Ash0/cp-clone/commit/bc0cdf29b099122d7afed53e05841e85366db2a0) review: migrate scenario waits for the job to be running be… <sub>· cp-clone · 28 Nov 2026</sub>
 - [`f91c17a`](https://github.com/1Ash0/cp-clone/commit/f91c17a0be673ea6c99bbb6c00c57ec86525daa3) review: made_room was never initialised, so placements coul… <sub>· cp-clone · 28 Nov 2026</sub>
 - [`d9b79d9`](https://github.com/1Ash0/cp-clone/commit/d9b79d9ad46af069bebe70f16443da94e163dbeb) review: the worker reads job files without following symlin… <sub>· cp-clone · 28 Nov 2026</sub>
-- [`9da1ef3`](https://github.com/1Ash0/cp-clone/commit/9da1ef3dc6cfeb499808620d92bdd680d8995dda) step 20: migrate scenario also removes job 2's directory <sub>· cp-clone · 28 Nov 2026</sub>
 - [`4a17a18`](https://github.com/1Ash0/DnA-ICC/commit/4a17a18a6c3e06c2934ea406dda299e430846cba) Re-record demo video as one continuous take with natural na… <sub>· DnA-ICC · 13 Nov 2026</sub>
 <!-- COMMITS:END -->
 
@@ -156,7 +156,7 @@ Each gets linked here once it has a working demo, not before.
 </tr>
 </table>
 
-<sub>Last refreshed: <!-- UPDATED:START -->01 Dec 2026, 00:58 UTC<!-- UPDATED:END --></sub>
+<sub>Last refreshed: <!-- UPDATED:START -->02 Dec 2026, 01:09 UTC<!-- UPDATED:END --></sub>
 
 ---
 
