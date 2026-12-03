@@ -144,11 +144,11 @@ Each gets linked here once it has a working demo, not before.
 
 ### Latest commits
 <!-- COMMITS:START -->
-- [`9d3b3b0`](https://github.com/1Ash0/cp-clone/commit/9d3b3b0ce274bc6d32d44bea68f5f263881b66dd) review: the job no longer inherits the worker's descriptors… <sub>· cp-clone · 01 Dec 2026</sub>
-- [`5ceae37`](https://github.com/1Ash0/cp-clone/commit/5ceae37dea0794f9e8445dfe4c1381441a880b67) repo: remove the Zone.Identifier files and ignore them <sub>· cp-clone · 28 Nov 2026</sub>
-- [`bc0cdf2`](https://github.com/1Ash0/cp-clone/commit/bc0cdf29b099122d7afed53e05841e85366db2a0) review: migrate scenario waits for the job to be running be… <sub>· cp-clone · 28 Nov 2026</sub>
-- [`f91c17a`](https://github.com/1Ash0/cp-clone/commit/f91c17a0be673ea6c99bbb6c00c57ec86525daa3) review: made_room was never initialised, so placements coul… <sub>· cp-clone · 28 Nov 2026</sub>
-- [`d9b79d9`](https://github.com/1Ash0/cp-clone/commit/d9b79d9ad46af069bebe70f16443da94e163dbeb) review: the worker reads job files without following symlin… <sub>· cp-clone · 28 Nov 2026</sub>
+- [`c5e76b5`](https://github.com/1Ash0/cp-clone/commit/c5e76b5de4cc19d2f0c976650a738b884054569f) tests: robust stress waits longer on slow machines before g… <sub>· cp-clone · 02 Dec 2026</sub>
+- [`8951ad5`](https://github.com/1Ash0/cp-clone/commit/8951ad559ce21e35b76665d551bfb4fc86d137a2) review: client prompt no longer drops extra words or long l… <sub>· cp-clone · 02 Dec 2026</sub>
+- [`5546bf9`](https://github.com/1Ash0/cp-clone/commit/5546bf998996094433b6c6716b90b4a29b7ab0fc) review: test_cache compares against the resolved cache path… <sub>· cp-clone · 02 Dec 2026</sub>
+- [`0113ab8`](https://github.com/1Ash0/cp-clone/commit/0113ab8068b9fb837431e2287cc876138367fac9) tests: replay of sample_test/TEST.md, robustness checks, so… <sub>· cp-clone · 02 Dec 2026</sub>
+- [`ccab9cd`](https://github.com/1Ash0/cp-clone/commit/ccab9cd508095da26f71af8ca1e96c00898fc832) review: worker: memory limit kill, precise timers, SIGTERM… <sub>· cp-clone · 02 Dec 2026</sub>
 - [`4a17a18`](https://github.com/1Ash0/DnA-ICC/commit/4a17a18a6c3e06c2934ea406dda299e430846cba) Re-record demo video as one continuous take with natural na… <sub>· DnA-ICC · 13 Nov 2026</sub>
 <!-- COMMITS:END -->
 
@@ -156,7 +156,7 @@ Each gets linked here once it has a working demo, not before.
 </tr>
 </table>
 
-<sub>Last refreshed: <!-- UPDATED:START -->02 Dec 2026, 01:09 UTC<!-- UPDATED:END --></sub>
+<sub>Last refreshed: <!-- UPDATED:START -->03 Dec 2026, 06:11 UTC<!-- UPDATED:END --></sub>
 
 ---
 
