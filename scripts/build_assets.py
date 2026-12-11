@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build the profile page: SVG blocks in assets/ and README.md itself.
 
-Design: a typeset research page, not a dashboard. Serif for statements, mono
-for labels, hairline rules, a hanging left margin for index/tags/links, one
-accent for "held" (teal) and one for "broke" (vermilion).
+Design: a failure report set on a Swiss grid. Neutral black on white, one signal
+colour used only where something broke. Archivo (a grotesque with width and
+weight axes, cut here into three static instances) for everything verbal, IBM
+Plex Mono for labels and data. Hairlines, a hanging left margin, square
+buttons, instrument-style figures drawn from the real numbers.
 
 How it ships: GitHub strips scripts/styles from README HTML, but an SVG shown
 through <img> keeps its own <style> (animation) and can embed fonts as data
@@ -16,7 +18,6 @@ Static final frame for screenshots:  STATIC=1 python3 scripts/build_assets.py
 import base64
 import io
 import os
-import random
 from html import escape
 from pathlib import Path
 
@@ -30,41 +31,44 @@ STATIC = os.environ.get("STATIC") == "1"
 
 # ═════════════════════════════ CONTENT ═══════════════════════════════════════
 NAME = "Asmit Shaw"
-THESIS = ("I build systems.", "Then I find where they ", "break", ".")
-THESIS_TEXT = "I build systems. " + "".join(THESIS[1:])
-STATUS = "OPEN TO SUMMER 2027 RESEARCH + INTERNSHIPS"
-CREDENTIAL = "B.Tech + M.S. by Research · CSE · IIIT Hyderabad"
-FOCUS = ["Agent reliability", "Evals", "Telemetry you can verify", "Calibrated uncertainty"]
+THESIS = ("I build systems. Then I find where they ", "break", ".")
+THESIS_TEXT = "".join(THESIS)
+FIELDS = [  # (label, value, signal-dot?)
+    ("INSTITUTE", "IIIT Hyderabad", False),
+    ("PROGRAM", "B.Tech + M.S. by Research in CSE", False),
+    ("FOCUS", "Agent reliability, evals, telemetry you can verify", False),
+    ("STATUS", "Open to summer 2027 research and internships", True),
+]
 
 LINKEDIN = "https://www.linkedin.com/in/asmit-shaw-6a09a2315"
 EMAIL = "asmit.shaw@research.iiit.ac.in"
-CONTACT = [
-    ("linkedin", "LinkedIn", LINKEDIN),
-    ("email", EMAIL, f"mailto:{EMAIL}"),
-    ("assay", "assay, live", "https://1ash0.github.io/assay/"),
+CONTACT = [  # key, label, href, filled
+    ("linkedin", "LINKEDIN", LINKEDIN, False),
+    ("email", EMAIL, f"mailto:{EMAIL}", True),
+    ("assay", "TRY ASSAY LIVE", "https://1ash0.github.io/assay/", False),
 ]
 
-WORK_NOTE = "Findings from my own runs. Limitations are in each repo."
+WORK_NOTE = "From my own runs. Limitations are in each repo."
 WORK = [
     dict(
-        key="assay", idx="01", cat="TELEMETRY", title="assay",
+        key="assay", idx="F-01", cat="TELEMETRY", title="assay",
         live="https://1ash0.github.io/assay/", repo="https://github.com/1Ash0/assay",
         finding="Summing the usage on every line of one Claude Code session gave 20,195 output tokens. Counted once per message: 5,320.",
-        method="Rebuilding requests from the log alone matched 0\u00a0of\u00a02,049. With stored blobs: 99.7%. No model in any verdict.",
+        method="Rebuilding requests from the log alone matched 0 of 2,049. With stored blobs: 99.7%. No model in any verdict.",
         tags=["TypeScript", "OpenTelemetry", "14 checks"],
     ),
     dict(
-        key="surfacelab", idx="02", cat="TOOL CHOICE", title="surfacelab",
+        key="surfacelab", idx="F-02", cat="TOOL CHOICE", title="surfacelab",
         live="https://1ash0.github.io/surfacelab/", repo="https://github.com/1Ash0/surfacelab",
         finding="On real MCP servers loaded together, gpt-oss found the only right tool 77% of the time. Its misses landed on tools whose descriptions read alike.",
-        method="12\u00a0preregistered\u00a0experiments · 3\u00a0models · 396\u00a0calls · 82\u00a0tools from 11\u00a0servers",
+        method="12 preregistered experiments · 3 models · 396 calls · 82 tools from 11 servers",
         tags=["Python", "Three.js", "Docker"],
     ),
     dict(
-        key="canary", idx="03", cat="COMPACTION", title="Canary",
+        key="canary", idx="F-03", cat="COMPACTION", title="Canary",
         live="https://canary-brown.vercel.app", repo="https://github.com/1Ash0/canary",
-        finding="A channel rule planted in an agent's context was lost in 27\u00a0of\u00a027 runs under head+tail compaction. Nothing in the output showed it was gone.",
-        method="3\u00a0canaries × 4\u00a0policies × 27\u00a0seeds. Preregistered, every run replayable.",
+        finding="A channel rule planted in an agent's context was lost in 27 of 27 runs under head+tail compaction. Nothing in the output showed it was gone.",
+        method="3 canaries × 4 policies × 27 seeds. Preregistered, every run replayable.",
         tags=["Python", "replayable"],
     ),
 ]
@@ -74,10 +78,10 @@ ALSO = [
          tags=["C", "TCP", "Shell"], note=None),
     dict(key="nexora", cat="AGENTS", name="Nexora", url="https://github.com/1Ash0/Nexora",
          desc="Five-agent LangGraph pipeline. Deep research in under 3 minutes.",
-         tags=["LangGraph", "Qdrant", "Redis"], note="being upgraded"),
+         tags=["LangGraph", "Qdrant", "Redis"], note="BEING UPGRADED"),
     dict(key="chunkscope", cat="RAG", name="ChunkScope", url="https://github.com/1Ash0/chunkscope",
          desc="See how chunking and retrieval choices change what the model receives.",
-         tags=["Next.js", "FastAPI", "Three.js"], note="being upgraded"),
+         tags=["Next.js", "FastAPI", "Three.js"], note="BEING UPGRADED"),
 ]
 RECORD = [
     ("EDUCATION", "IIIT Hyderabad, B.Tech + M.S. by Research in CSE (lateral entry, LEEE 2026). Before that, IIIT Naya Raipur, 9.44 CGPA."),
@@ -94,28 +98,28 @@ STACK = [
     ("SYSTEMS", ["Linux", "xv6 (MLFQ scheduler)", "Unix shell in C"]),
     ("SHIP + TEST", ["Docker", "Git", "GitHub Actions", "Vercel", "Vitest", "Playwright"]),
 ]
-CLOSER = ("Working on agent reliability, evals or telemetry?", "Let’s compare notes")
+CLOSER = ("Working on agent reliability, evals or telemetry?", "LET’S COMPARE NOTES")
 
 # ═════════════════════════════ DESIGN SYSTEM ═════════════════════════════════
 W, M = 800, 128            # page width, hanging-margin width (design units)
 MAIN = W - M
 THEMES = {
-    "light": dict(ink="#1C1A16", soft="#46423A", muted="#6E695D", rule="#D9D4C7", teal="#0E6B61", red="#C4381B"),
-    "dark":  dict(ink="#EDE8DC", soft="#C2BCAD", muted="#8E897C", rule="#2E3238", teal="#4FC8B6", red="#FF6F50"),
+    "light": dict(ink="#0B0B0C", soft="#2E3033", muted="#6A6C72", rule="#D8D9DD", hair="#ECEDEF",
+                  sig="#D9300A", onink="#FFFFFF"),
+    "dark":  dict(ink="#F4F4F5", soft="#CDCED2", muted="#8D8F96", rule="#30333A", hair="#1F2228",
+                  sig="#FF5A36", onink="#0D1117"),
 }
 FAMILIES = {
-    "NRL": "newsreader-latin-300-normal.woff",
-    "NR": "newsreader-latin-400-normal.woff",
-    "NRM": "newsreader-latin-500-normal.woff",
-    "NRI": "newsreader-latin-400-italic.woff",
-    "NRLI": "newsreader-latin-300-italic.woff",
+    "AD": "archivo-display.woff",     # wdth 62 / wght 700
+    "AT": "archivo-title.woff",       # wdth 87 / wght 700
+    "AB": "archivo-body.woff",        # wdth 100 / wght 400
     "PM": "ibm-plex-mono-latin-400-normal.woff",
     "PMB": "ibm-plex-mono-latin-600-normal.woff",
 }
 _fonts = {k: TTFont(FONTS / v) for k, v in FAMILIES.items()}
+CAP = 0.686                # Archivo cap height / em
 
-
-NB = "\u00a0"   # keeps "0 of 2,049" together when wrapping; rendered as a normal space
+NB = " "   # keeps "0 of 2,049" together when wrapping; rendered as a normal space
 
 
 def tw(s, fam, size, spacing=0.0):
@@ -146,18 +150,18 @@ def pct(w):
 
 MOTION = """
 @media (prefers-reduced-motion:no-preference){
-.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.fade{animation:fade 1s ease both}
-.rule{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
-.pop{transform-origin:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
-.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
-.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s cubic-bezier(.5,0,.2,1) forwards}
+.up{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade .9s ease both}
+.rule{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.pop{transform-origin:center;animation:pop .3s cubic-bezier(.3,1.4,.5,1) both}
+.bar{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.rise{transform-origin:center bottom;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 }
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
-@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 """
 BASE = "text{font-kerning:normal}.fb{transform-box:fill-box}"
 
@@ -194,15 +198,22 @@ class Svg:
                       delay=None if delay is None else delay + i * 0.06)
         return len(lines)
 
-    def rule(self, x, y, w, color="rule", sw=1, delay=0.0):
-        self.add(f'<rect class="rule fb" x="{x}" y="{y}" width="{w:.1f}" height="{sw}" fill="{self.c(color)}" style="{dl(delay)}"/>')
+    def rect(self, x, y, w, h, color, cls="", delay=None, stroke=None, sw=1):
+        fill = f'fill="{self.c(color)}"' if color else 'fill="none"'
+        st = f' stroke="{self.c(stroke)}" stroke-width="{sw}"' if stroke else ""
+        c = f' class="{cls} fb"' if cls else ""
+        d = f' style="{dl(delay)}"' if delay is not None and cls else ""
+        self.add(f'<rect{c} x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" {fill}{st}{d}/>')
 
-    def arrow(self, x, y, size, color, delay=None):
+    def rule(self, x, y, w, color="rule", sw=1, delay=0.0):
+        self.rect(x, y, w, sw, color, "rule", delay)
+
+    def arrow(self, x, y, size, color, sw=1.5, delay=None):
         """Diagonal arrow drawn as a path: x,y is the arrow's centre."""
         h = size / 2
         d = f"M{x-h:.1f} {y+h:.1f}L{x+h:.1f} {y-h:.1f}M{x-h*.1:.1f} {y-h:.1f}H{x+h:.1f}V{y+h*.1:.1f}"
-        p = (f'<path d="{d}" fill="none" stroke="{self.c(color)}" stroke-width="1.5" '
-             f'stroke-linecap="round" stroke-linejoin="round"/>')
+        p = (f'<path d="{d}" fill="none" stroke="{self.c(color)}" stroke-width="{sw}" '
+             f'stroke-linecap="square" stroke-linejoin="miter"/>')
         self.add(f'<g class="fade" style="{dl(delay)}">{p}</g>' if delay is not None else p)
 
     def font_css(self):
@@ -233,79 +244,96 @@ class Svg:
 
 # ═════════════════════════════ BLOCKS ════════════════════════════════════════
 def hero(theme):
-    H = 304
-    s = Svg(W, H, f"{NAME}. {THESIS_TEXT} {CREDENTIAL}.", theme)
-    s.rule(0, 0, W, "ink", 2, 0.0)
-    s.add(f'<circle cx="4" cy="34" r="3.5" fill="{s.c("teal")}" class="fade" style="{dl(0.3)}"/>')
-    s.text(16, 38, STATUS, "PM", 12, "soft", spacing=1.5, delay=0.3)
-    s.text(W, 38, "HYDERABAD", "PM", 12, "muted", anchor="end", spacing=1.5, delay=0.3)
-
-    s.text(-3, 148, NAME, "NR", 96, "ink", spacing=-3, delay=0.1)
-    assert tw(NAME, "NR", 96, -3) < 500, "name collides with focus column"
-
-    a, b, brk, dot = THESIS
-    s.text(0, 206, a, "NRI", 36, "soft", delay=0.5)
-    s.text(0, 250, b, "NRI", 36, "soft", delay=0.7)
-    bx = tw(b, "NRI", 36)
-    s.text(bx, 250, brk, "NRI", 36, "red", delay=0.7)
-    bw = tw(brk, "NRI", 36)
-    s.text(bx + bw, 250, dot, "NRI", 36, "red", delay=0.7)
-    # a hairline fracture under "break": drawn once, jittered like a crack
-    rnd, x = random.Random(11), bx
-    d = f"M{x:.1f} 262"
-    while x < bx + bw + 2:
-        x += rnd.uniform(5, 11)
-        d += f" L{x:.1f} {262 + rnd.uniform(-3.2, 3.2):.1f}"
-    length = int(bw * 1.5 + 30)
-    s.add(f'<path d="{d}" fill="none" stroke="{s.c("red")}" stroke-width="1.6" stroke-linecap="round" '
-          f'stroke-linejoin="round" class="draw" style="--len:{length};{dl(1.5)}"/>')
-
-    s.text(0, 288, CREDENTIAL, "PM", 13, "muted", spacing=0.2, delay=1.0)
-
-    fx = 556
-    s.text(fx, 90, "FOCUS", "PM", 11.5, "muted", spacing=1.8, delay=0.6)
-    for i, item in enumerate(FOCUS):
-        y = 122 + i * 30
-        s.add(f'<rect x="{fx}" y="{y-6}" width="10" height="1.2" fill="{s.c("muted")}" class="fade" style="{dl(0.7+i*0.1)}"/>')
-        s.text(fx + 22, y, item, "NR", 19, "ink", delay=0.7 + i * 0.1)
-    s.rule(0, H - 1, W, "rule", 1, 0.6)
+    # name set to the full measure of the page: the one big gesture
+    size = 100.0
+    base_w = tw(NAME.upper(), "AD", size, 0.0)
+    size = round(size * (W + 4) / base_w, 1)
+    sp = 0.0
+    cap = CAP * size
+    top = 30
+    base = top + cap
+    # thesis
+    t_size = 34
+    t_base = base + 62
+    f_top = t_base + 40
+    FW = 186
+    cells = []
+    for lab, val, dot in FIELDS:
+        lines = wrap(val, "AB", 15, FW - (15 if dot else 0))
+        assert len(lines) <= 3, f"{lab} wraps to {len(lines)}"
+        cells.append(len(lines))
+    H = int(f_top + 34 + max(cells) * 21 + 22)
+    s = Svg(W, H, f"{NAME}. {THESIS_TEXT} " + " ".join(f"{a}: {b}." for a, b, _ in FIELDS), theme)
+    s.rect(0, 0, W, 6, "ink", "rule", 0.0)
+    s.text(-4, base, NAME.upper(), "AD", size, "ink", spacing=sp, delay=0.1)
+    # signal square after the name: the point where it breaks
+    a, brk, dot = THESIS
+    s.text(0, t_base, a, "AT", t_size, "ink", delay=0.5)
+    pad = 10
+    bx = tw(a, "AT", t_size) + 4          # box starts after the space, text sits inside it
+    bw = tw(brk, "AT", t_size)
+    s.rect(bx, t_base - CAP * t_size - 10, bw + 2 * pad, CAP * t_size + 22, "sig", "rule", 0.9)
+    s.text(bx + pad, t_base, brk, "AT", t_size, "onink", delay=1.0)
+    s.text(bx + bw + 2 * pad + 1, t_base, dot, "AT", t_size, "ink", delay=0.5)
+    # fields: the title block
+    s.rule(0, f_top, W, "ink", 1.5, 0.3)
+    for i, (lab, val, dot) in enumerate(FIELDS):
+        x = i * 203.3
+        if i:
+            s.rect(x - 11, f_top + 1, 1, H - f_top - 14, "rule")
+        s.text(x, f_top + 24, lab, "PM", 10.5, "muted", spacing=1.4, delay=0.6 + i * 0.07)
+        off = 0
+        if dot:
+            s.rect(x, f_top + 44 - 9, 8, 8, "sig", "pop", 0.9)
+            off = 15
+        s.para(x + off, f_top + 46, val, "AB", 15, "ink", FW - off, 21, delay=0.65 + i * 0.07)
+    s.rule(0, H - 2, W, "rule", 1, 0.5)
     return s
 
 
-def contact(theme, label, kind):
-    size, padr = 14, 30
-    w = tw(label, "PM", size) + 8 + 11 + padr
-    s = Svg(round(w), 46, label, theme)
-    tx = tw(label, "PM", size)
-    s.text(0, 28, label, "PM", size, "ink", delay=0.9 + 0.1 * ["linkedin", "email", "assay"].index(kind))
-    s.rule(0, 34, tx, "teal", 1.5, 1.2)
-    s.arrow(tx + 14, 22, 9, "teal", delay=1.1)
+def contact(theme, label, kind, filled):
+    mono = "PMB" if label.isupper() else "PM"
+    size = 12.5 if mono == "PMB" else 13
+    sp = 1.2 if mono == "PMB" else 0
+    tx = tw(label, mono, size, sp)
+    bw, bh, gap = tx + 52, 44, 14
+    s = Svg(round(bw + gap), bh, label, theme)
+    if filled:
+        s.rect(0.5, 0.5, bw - 1, bh - 1, "ink")
+        fg = "onink"
+    else:
+        s.rect(0.75, 0.75, bw - 1.5, bh - 1.5, None, stroke="ink", sw=1.5)
+        fg = "ink"
+    s.text(18, 27, label, mono, size, fg, spacing=sp, delay=0.9 + 0.1 * ["linkedin", "email", "assay"].index(kind))
+    s.arrow(bw - 18, bh / 2, 9, fg, 1.6, delay=1.1)
     return s
 
 
 def header(theme, label, note=None, strong=True):
-    s = Svg(W, 70, label, theme)
-    s.rule(0, 30, W, "ink" if strong else "rule", 2 if strong else 1, 0.0)
-    s.text(0, 58, label.upper(), "PM", 12, "ink", spacing=2, delay=0.15)
+    s = Svg(W, 72, label, theme)
+    s.rule(0, 22, W, "ink" if strong else "rule", 3 if strong else 1, 0.0)
+    s.rect(0, 46, 9, 9, "sig", "pop", 0.2)
+    s.text(21, 56, label.upper(), "PMB", 12.5, "ink", spacing=2.2, delay=0.15)
     if note:
-        s.text(M, 59, note, "NRI", 16.5, "muted", delay=0.25)
+        s.text(M, 56, note, "AB", 14.5, "muted", delay=0.25)
     return s
 
 
-ROW_H = 238
+ROW_H = 252
 
 
 def work_margin(theme, p, first):
     s = Svg(M, ROW_H, f"{p['title']} on GitHub", theme)
     if not first:
         s.rule(0, 0, M, "rule", 1, 0.0)
-    s.text(0, 62, p["idx"], "NRLI", 46, "muted", delay=0.2)
-    s.text(0, 90, p["cat"], "PM", 11.5, "soft", spacing=1.4, delay=0.3)
+    s.text(0, 44, p["idx"], "PMB", 13, "ink", spacing=0.6, delay=0.2)
+    s.text(0, 66, p["cat"], "PM", 10.5, "muted", spacing=1.2, delay=0.3)
     for i, t in enumerate(p["tags"]):
-        s.text(0, 122 + i * 18, t, "PM", 12, "muted", delay=0.4 + i * 0.05)
-    s.text(0, ROW_H - 26, "repo", "PM", 12.5, "ink", delay=0.6)
-    s.rule(0, ROW_H - 19, tw("repo", "PM", 12.5), "teal", 1.5, 0.7)
-    s.arrow(tw("repo", "PM", 12.5) + 12, ROW_H - 30, 8, "teal", delay=0.7)
+        s.text(0, 110 + i * 18, t, "PM", 12, "soft", delay=0.4 + i * 0.05)
+    cw, ch = 74, 30
+    s.rect(0.75, ROW_H - ch - 24.25, cw - 1.5, ch - 1.5, None, stroke="ink", sw=1.5)
+    s.text(11, ROW_H - 38, "REPO", "PMB", 11, "ink", spacing=1, delay=0.6)
+    s.arrow(cw - 14, ROW_H - 44, 7, "ink", 1.4, delay=0.7)
     return s
 
 
@@ -316,91 +344,115 @@ def work_main(theme, p, first):
     s = Svg(MAIN, ROW_H, f"{p['title']}: {p['finding']} {p['method']}", theme)
     if not first:
         s.rule(0, 0, MAIN, "rule", 1, 0.0)
-    s.text(0, 56, p["title"], "NRM", 32, "ink", delay=0.2)
-    s.text(400 - 16, 54, "LIVE DEMO", "PM", 11.5, "teal", anchor="end", spacing=1.4, delay=0.5)
-    s.arrow(400 - 5, 50, 8, "teal", delay=0.6)
-    n = s.para(0, 96, p["finding"], "NR", 18, "ink", 400, 26, delay=0.35)
-    assert n <= 3, f"{p['key']} finding wraps to {n} lines"
-    my = 96 + n * 26 + 12
-    m = s.para(0, my, p["method"], "PM", 12, "muted", 400, 18, delay=0.7)
-    assert my + (m - 1) * 18 < ROW_H - 12, f"{p['key']} method overflows"
+    s.text(0, 56, p["title"], "AT", 32, "ink", delay=0.2)
+    # live-demo chip
+    lw, lh = 112, 30
+    lx = 400 - lw
+    s.rect(lx + 0.75, 28.75, lw - 1.5, lh - 1.5, None, stroke="ink", sw=1.5)
+    s.text(lx + 12, 48, "LIVE DEMO", "PMB", 11, "ink", spacing=1, delay=0.5)
+    s.arrow(lx + lw - 15, 43.5, 7, "ink", 1.4, delay=0.6)
+    n = s.para(0, 98, p["finding"], "AB", 17, "ink", 400, 25.5, delay=0.35)
+    assert n <= 4, f"{p['key']} finding wraps to {n} lines"
+    my = 98 + n * 25.5 + 10
+    m = s.para(0, my, p["method"], "PM", 11.5, "muted", 400, 17, delay=0.7)
+    assert my + (m - 1) * 17 < ROW_H - 14, f"{p['key']} method overflows"
     CHARTS[p["key"]](s)
     return s
 
 
+def label(s, x, y, text, delay):
+    s.text(x, y, text, "PM", 10.5, "muted", spacing=0.9, delay=delay)
+
+
 def chart_assay(s):
-    s.text(CX, 40, "SUMMED OVER LOG LINES", "PM", 11, "muted", spacing=0.9, delay=0.5)
-    s.add(f'<rect class="bar fb" x="{CX}" y="50" width="{CW}" height="14" fill="{s.c("red")}" style="{dl(0.7)}"/>')
-    s.text(CX, 94, "20,195", "NRM", 30, "red", delay=0.9)
-    s.text(CX + tw("20,195", "NRM", 30) + 8, 94, "output tokens", "PM", 11.5, "muted", delay=0.9)
-    s.text(CX, 128, "COUNTED ONCE PER MESSAGE", "PM", 11, "muted", spacing=0.9, delay=1.1)
-    s.add(f'<rect class="bar fb" x="{CX}" y="138" width="{CW*5320/20195:.1f}" height="14" fill="{s.c("teal")}" style="{dl(1.3)}"/>')
-    s.text(CX, 182, "5,320", "NRM", 30, "teal", delay=1.5)
-    s.text(CX + tw("5,320", "NRM", 30) + 16, 182, "3.8× overcount", "NRI", 17, "red", delay=1.7)
+    # two bars on one scale, and the dimension between them
+    top = 34
+    label(s, CX, top, "SUMMED OVER EVERY LOG LINE", 0.5)
+    s.rect(CX, top + 10, CW, 16, "sig", "bar", 0.7)
+    s.text(CX, top + 76, "20,195", "AD", 54, "sig", delay=0.9)
+    s.text(CX + tw("20,195", "AD", 54) + 8, top + 76, "output tokens", "PM", 11, "muted", delay=0.9)
+    y2 = top + 112
+    label(s, CX, y2, "COUNTED ONCE PER MESSAGE", 1.1)
+    w2 = CW * 5320 / 20195
+    s.rect(CX, y2 + 10, w2, 16, "ink", "bar", 1.3)
+    # dimension line on the bar's row, from the end of bar 2 to the end of bar 1, label set into it
+    dy = y2 + 18
+    x1, x2 = CX + w2 + 8, CX + CW
+    mid, half = (x1 + x2) / 2, 21
+    s.add(f'<g class="fade" style="{dl(1.6)}"><path d="M{x1:.1f} {dy-7}V{dy+7}M{x2-0.6:.1f} {dy-7}V{dy+7}'
+          f'M{x1:.1f} {dy}H{mid-half:.1f}M{mid+half:.1f} {dy}H{x2-0.6:.1f}" fill="none" stroke="{s.c("sig")}" stroke-width="1.3"/></g>')
+    s.text(mid, dy + 4, "3.8×", "PMB", 12, "sig", anchor="middle", delay=1.7)
+    s.text(CX, y2 + 78, "5,320", "AD", 54, "ink", delay=1.5)
 
 
 def chart_surfacelab(s):
-    pitch, r = 11.5, 3.7
+    pitch, sz = 12, 9
+    gx, gy = CX, 40
     for i in range(100):
-        cx, cy = CX + (i % 10) * pitch + r, 44 + (i // 10) * pitch + r
-        col = "teal" if i < 77 else "red"
-        s.add(f'<circle class="pop fb" cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{s.c(col)}" style="{dl(0.5 + i*0.012)}"/>')
-    tx = CX + 10 * pitch + 22
-    s.text(tx, 82, "77%", "NRM", 36, "teal", delay=1.2)
-    s.text(tx, 102, "right tool", "PM", 11.5, "muted", delay=1.2)
-    s.text(tx, 142, "23%", "NRM", 36, "red", delay=1.4)
-    s.text(tx, 162, "missed", "PM", 11.5, "muted", delay=1.4)
-    s.text(CX, 186, "PER 100 REQUESTS, REAL SERVERS", "PM", 10.5, "muted", spacing=0.6, delay=1.5)
+        col = "ink" if i < 77 else "sig"
+        s.rect(gx + (i % 10) * pitch, gy + (i // 10) * pitch, sz, sz, col, "pop", 0.4 + i * 0.011)
+    tx = gx + 10 * pitch + 14
+    s.text(tx, gy + 46, "77%", "AD", 46, "ink", delay=1.2)
+    s.text(tx, gy + 64, "RIGHT TOOL", "PM", 10.5, "muted", spacing=0.9, delay=1.2)
+    s.text(tx, gy + 108, "23%", "AD", 46, "sig", delay=1.4)
+    s.text(tx, gy + 126, "MISSED", "PM", 10.5, "muted", spacing=0.9, delay=1.4)
+    label(s, CX, gy + 168, "100 REQUESTS, REAL SERVERS", 1.6)
 
 
 def chart_canary(s):
-    size, pitch = 18, 24
+    top = 40
+    label(s, CX, top - 6, "EACH TICK IS ONE RUN", 0.5)
+    pitch = CW / 27
     for i in range(27):
-        x, y = CX + (i % 9) * pitch, 44 + (i // 9) * pitch
-        s.add(f'<rect class="pop fb" x="{x}" y="{y}" width="{size}" height="{size}" rx="2" fill="{s.c("red")}" style="{dl(0.5 + i*0.03)}"/>')
-    s.text(CX, 152, "27/27", "NRM", 40, "red", delay=1.4)
-    s.text(CX + tw("27/27", "NRM", 40) + 14, 138, "runs lost", "PM", 11.5, "muted", delay=1.5)
-    s.text(CX + tw("27/27", "NRM", 40) + 14, 154, "the rule", "PM", 11.5, "muted", delay=1.5)
-    s.text(CX, 186, "HEAD+TAIL POLICY, 27 SEEDS", "PM", 10.5, "muted", spacing=0.6, delay=1.6)
+        s.rect(CX + i * pitch, top + 6, pitch * 0.6, 62, "sig", "rise", 0.5 + i * 0.03)
+    s.rect(CX, top + 74, CW, 1, "rule")
+    s.text(CX, top + 90, "SEED 1", "PM", 10, "muted", delay=1.3)
+    s.text(CX + CW, top + 90, "27", "PM", 10, "muted", anchor="end", delay=1.3)
+    s.text(CX, top + 146, "27/27", "AD", 64, "sig", delay=1.4)
+    s.text(CX + tw("27/27", "AD", 64) + 14, top + 118, "RUNS LOST", "PM", 10.5, "muted", spacing=0.9, delay=1.5)
+    s.text(CX + tw("27/27", "AD", 64) + 14, top + 134, "THE RULE", "PM", 10.5, "muted", spacing=0.9, delay=1.5)
+    label(s, CX, top + 172, "HEAD+TAIL COMPACTION", 1.6)
 
 
 CHARTS = {"assay": chart_assay, "surfacelab": chart_surfacelab, "canary": chart_canary}
 
 
 def also_row(theme, a):
-    H = 82
+    H = 88
     s = Svg(W, H, f"{a['name']}: {a['desc']} ({', '.join(a['tags'])})", theme)
     s.rule(0, 0, W, "rule", 1, 0.0)
-    s.text(0, 42, a["cat"], "PM", 11.5, "muted", spacing=1.4, delay=0.15)
-    s.text(M, 44, a["name"], "NRM", 24, "ink", delay=0.2)
+    s.text(0, 46, a["cat"], "PM", 10.5, "muted", spacing=1.2, delay=0.15)
+    s.text(M, 48, a["name"], "AT", 23, "ink", delay=0.2)
     if a["note"]:
-        s.text(M, 64, a["note"], "NRI", 14, "muted", delay=0.3)
-    n = s.para(282, 38, a["desc"], "NR", 16, "soft", 346, 22, delay=0.3)
+        s.text(M, 68, a["note"], "PM", 9.5, "muted", spacing=1, delay=0.3)
+    n = s.para(282, 42, a["desc"], "AB", 15, "soft", 340, 21, delay=0.3)
     assert n <= 2, f"{a['name']} desc wraps to {n}"
     for i, t in enumerate(a["tags"]):
-        s.text(650, 38 + i * 17, t, "PM", 12, "muted", delay=0.4 + i * 0.05)
-    s.arrow(W - 6, 34, 9, "teal", delay=0.5)
+        s.text(640, 40 + i * 16, t, "PM", 11.5, "muted", delay=0.4 + i * 0.05)
+    bx = W - 34
+    s.rect(bx + 0.75, 28.75, 32.5, 30.5, None, stroke="ink", sw=1.5)
+    s.arrow(bx + 16, 44, 9, "ink", 1.5, delay=0.5)
     return s
 
 
 def record(theme):
     layout, y = [], 0
-    for label, text in RECORD:
-        n = len(wrap(text, "NR", 16.5, MAIN))
-        layout.append((label, text, y, n))
-        y += n * 24 + 24
+    for lab, text in RECORD:
+        n = len(wrap(text, "AB", 15.5, MAIN))
+        layout.append((lab, text, y, n))
+        y += n * 23 + 28
     s = Svg(W, y, "Record. " + " ".join(f"{a}: {b}" for a, b in RECORD), theme)
-    for i, (label, text, y0, n) in enumerate(layout):
+    for i, (lab, text, y0, n) in enumerate(layout):
         s.rule(0, y0, W, "rule", 1, i * 0.08)
-        s.text(0, y0 + 32, label, "PM", 11.5, "muted", spacing=1.4, delay=0.15 + i * 0.08)
-        s.para(M, y0 + 33, text, "NR", 16.5, "ink", MAIN, 24, delay=0.2 + i * 0.08)
+        s.text(0, y0 + 33, lab, "PM", 10.5, "muted", spacing=1.2, delay=0.15 + i * 0.08)
+        s.para(M, y0 + 34, text, "AB", 15.5, "ink", MAIN, 23, delay=0.2 + i * 0.08)
     return s
 
 
 def stack(theme):
-    size, gap, rowh = 13.5, 22, 34
+    size, gap, rowh = 13, 22, 36
     placed, y = [], 0
-    for label, items in STACK:
+    for lab, items in STACK:
         x, ly, row = 0.0, 0, []
         for it in items:
             w = tw(it, "PM", size)
@@ -408,27 +460,32 @@ def stack(theme):
                 x, ly = 0.0, ly + 20
             row.append((it, x, ly))
             x += w + gap
-        placed.append((label, row, y))
+        placed.append((lab, row, y))
         y += rowh + ly
     s = Svg(W, y, "Stack. " + " ".join(f"{k.title()}: {', '.join(v)}." for k, v in STACK), theme)
-    for i, (label, row, y0) in enumerate(placed):
+    for i, (lab, row, y0) in enumerate(placed):
         s.rule(0, y0, W, "rule", 1, i * 0.07)
-        s.text(0, y0 + 24, label, "PM", 11, "muted", spacing=0.9, delay=0.1 + i * 0.07)
+        s.text(0, y0 + 25, lab, "PM", 10.5, "muted", spacing=1.0, delay=0.1 + i * 0.07)
         for j, (it, x, ly) in enumerate(row):
-            s.text(M + x, y0 + 24 + ly, it, "PM", size, "ink", delay=0.15 + i * 0.07 + j * 0.02)
+            s.text(M + x, y0 + 25 + ly, it, "PM", size, "ink", delay=0.15 + i * 0.07 + j * 0.02)
             if j < len(row) - 1 and row[j + 1][2] == ly:
-                s.add(f'<circle cx="{M + x + tw(it, "PM", size) + gap/2:.1f}" cy="{y0 + 20 + ly}" r="1.4" fill="{s.c("muted")}"/>')
+                s.rect(M + x + tw(it, "PM", size) + gap / 2 - 1.5, y0 + 21 + ly, 3, 3, "rule")
     return s
 
 
 def closer(theme):
-    s = Svg(W, 112, " ".join(CLOSER), theme)
-    s.rule(0, 20, W, "ink", 2, 0.0)
-    s.text(0, 66, CLOSER[0], "NRI", 24, "soft", delay=0.2)
-    s.text(0, 98, CLOSER[1], "NRM", 28, "ink", delay=0.4)
-    w = tw(CLOSER[1], "NRM", 28)
-    s.rule(0, 105, w, "teal", 1.5, 0.8)
-    s.arrow(w + 18, 90, 11, "teal", delay=0.9)
+    big = CLOSER[1]
+    size = 100.0
+    avail = W - 96
+    size = round(size * avail / tw(big, "AD", size, -1), 1)
+    H = int(150 + CAP * size * 0.0 + size * CAP)
+    base = 96 + CAP * size
+    s = Svg(W, H - 40, " ".join(CLOSER), theme)
+    s.rect(0, 22, W, 6, "ink", "rule", 0.0)
+    s.text(0, 66, CLOSER[0], "AB", 16, "muted", delay=0.2)
+    s.text(-3, base - 8, big, "AD", size, "ink", spacing=-1, delay=0.4)
+    w = tw(big, "AD", size, -1)
+    s.arrow(w + 34, base - 8 - CAP * size + 26, 40, "sig", 6, delay=1.0)
     return s
 
 
@@ -453,9 +510,9 @@ def build():
         blocks[name] = lambda theme: fn(theme, *a)
 
     reg("hero", hero)
-    for kind, label, _ in CONTACT:
-        reg(f"contact-{kind}", contact, label, kind)
-    reg("h-work", header, "Selected work", WORK_NOTE)
+    for kind, lab, _, filled in CONTACT:
+        reg(f"contact-{kind}", contact, lab, kind, filled)
+    reg("h-work", header, "Findings", WORK_NOTE)
     for i, p in enumerate(WORK):
         reg(f"work-{p['key']}-m", work_margin, p, i == 0)
         reg(f"work-{p['key']}-b", work_main, p, i == 0)
@@ -480,10 +537,11 @@ def build():
 
     # ── README (generated: edit CONTENT above, not the output) ───────────────
     L = ["<!-- Generated by scripts/build_assets.py. Edit the CONTENT block there, not this file. -->", ""]
-    L += ["<p>", img("hero", W, f"{NAME}. {THESIS_TEXT} {CREDENTIAL}."), "<br>"]
-    L.append("".join(link(h, f"contact-{k}", sizes[f"contact-{k}"][0], lbl) for k, lbl, h in CONTACT))
+    hero_alt = f"{NAME}. {THESIS_TEXT} " + " ".join(f"{a}: {b}." for a, b, _ in FIELDS)
+    L += ["<p>", img("hero", W, hero_alt), "<br>"]
+    L.append("".join(link(h, f"contact-{k}", sizes[f"contact-{k}"][0], lbl) for k, lbl, h, _ in CONTACT))
     L += ["</p>", ""]
-    L += ["<p>", img("h-work", W, "Selected work"), "<br>"]
+    L += ["<p>", img("h-work", W, "Findings"), "<br>"]
     rows = [
         link(p["repo"], f"work-{p['key']}-m", M, f"{p['title']}: source on GitHub")
         + link(p["live"], f"work-{p['key']}-b", MAIN, f"{p['title']}. {p['finding']} {p['method']}")
