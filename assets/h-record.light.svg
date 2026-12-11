@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 70" width="800" height="70" role="img" aria-label="Record"><title>Record</title><style>@font-face{font-family:PM;src:url(data:font/woff;base64,d09GRgABAAAAAAUcAA4AAAAABdwAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAEtAAAABYAAAAWABEABkdQT1MAAATMAAAAIAAAACBEdkx1R1NVQgAABOwAAAAwAAAAMCN+JIxPUy8yAAABtAAAAFQAAABgZ2NoCGNtYXAAAAIYAAAAQAAAAEwA3QC/Z2FzcAAABKQAAAAQAAAAEAAYACFnbHlmAAACaAAAAWwAAAGUxKyAEWhlYWQAAAFEAAAANgAAADYl+v50aGhlYQAAAXwAAAAgAAAAJAZgAXpobXR4AAACCAAAABAAAAAQA1IAt2xvY2EAAAJYAAAAEAAAABABZQHAbWF4cAAAAZwAAAAYAAAAIAAKACtuYW1lAAAD1AAAALYAAAF6HQ015XBvc3QAAASMAAAAFwAAACD/dwA9AAEAAAACAMSi9fl+Xw889QALA+gAAAAA3TwD/wAAAADnQbYRADj/9AIlAsYAAAAJAAIAAAAAAAB4nGNgZGBgYfz3loGBKYLBgsGYSZWBkQEVMAIATn8C4HicY2BkYGBgZ9BiYGIAAUYGNAAABVUANnicTcqhDYAwAAXR+79tQoNkgS6BQ+EIwaBQDIRiHhQLsQJBEBLOPHNEL9pJ4M0LML5qpVNbZdcpJwccAPFr6Keik8IcdV8QpeZ7HH0AhfAAyTkJMwJYACAARgBfAFoAOABaAAB4nC3LsQ2AMBDAwONDgagZIGPQI2okVkVpGYc1Hingxm6MQMGiGLpHK2aTEKrd4cxEtX2dT97Z8urHzws/iQ2TAAAAAAAzAFIAaACkAMoAynicTc/LSgJhGMbxd14plVQYdRwRU78ZmlBUmsOnoYMIgTWbIHQkZEjaCFoQiFvFld5JSOABl7NpIXgBrbqHtm7TsAPEs/hvnx8wUNltMIJrEAAOBIlqOVWJIe/MOkThkOOCIVUpYZ73OZiLYb8/PKsogvfKHSaZRPXmpprIkLD7yisoFY89n9uRdD5K+GTcP2h32wN/PMmT41w6AghNAEygDS7wAwRUJcQFD0Uxr+Qo1SRRZJur4WAwXL3WTLP2gPZiOl0Yvc5jp/f5Dgw0ANCFNhwBqCzh/tZgZttn5nq7ZBpoGx/GxgCE890GE7iGACT3oixSrYR7Exf04alSQkq1LIqCDzkuGEMmXbb0aFS3yn9NFSSWlQqp33pka1Q3x5YsW2OzPrJkg+gm7Wp1nRC9rnWpqRMA/P54gjZ4gQdQRfbH6AyIjn/MWW1737qtLe9enia0WKQTtDtNs+XavjGpSyprMt3BFyO+XL14nI3OsUoDURBG4S8mGmxSprC6lYXgEpPCgJVaWQTEwmK7QC4xsLhhN4q2PpbP41NYCcvdRQKC3ZmZ/8wMhnJ9vcExchL3nHT9AyO7xH1zH4kHznwmPjT2lfjIqW+3SlvvKhtrT3aCqYkLl4I7NxZCk6psZYJrhUL4ZdRNFdWiyqtoJevce4XoTbBQelZ6EK29KCxVpjIzV12+pdZrrfM97+/9YS/52PxV2zTzkC7+68oPijg3DwAAeJxjYGYAg/8lDDYMDAyMDGgAACfOAbQAAAEAAwAIAAoAEAAF//8ADwABAAAADAAAAAAAAAACAAEAAQAFAAEAAAABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAAAEAAAAKACwALgADREZMVAAUY3lybAAebGF0bgAeAAQAAAAA//8AAAAAAAAAAAAA)}text{font-kerning:normal}.fb{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade 1s ease both}
+.rule{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
+.pop{transform-origin:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s cubic-bezier(.5,0,.2,1) forwards}
+}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style><rect class="rule fb" x="0" y="30" width="800.0" height="2" fill="#1C1A16" style="animation-delay:0.00s"/><g class="up" style="animation-delay:0.15s"><text x="0.0" y="58.0" font-family="PM" font-size="12" fill="#1C1A16" text-anchor="start" letter-spacing="2">RECORD</text></g></svg>

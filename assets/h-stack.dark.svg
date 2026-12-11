@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 70" width="800" height="70" role="img" aria-label="Stack"><title>Stack</title><style>@font-face{font-family:PM;src:url(data:font/woff;base64,d09GRgABAAAAAAUgAA4AAAAABcQAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAEuAAAABYAAAAWABEABkdQT1MAAATQAAAAIAAAACBEdkx1R1NVQgAABPAAAAAwAAAAMCN+JIxPUy8yAAABtAAAAFQAAABgZ2NoCmNtYXAAAAIYAAAAQgAAAFQArQE3Z2FzcAAABKgAAAAQAAAAEAAYACFnbHlmAAACbAAAAWoAAAF0abx4yGhlYWQAAAFEAAAANgAAADYl+P50aGhlYQAAAXwAAAAgAAAAJAZeAV1obXR4AAACCAAAABAAAAAQAuUAk2xvY2EAAAJcAAAAEAAAABABPAGvbWF4cAAAAZwAAAAYAAAAIAAKAC1uYW1lAAAD2AAAALYAAAF6HQ015XBvc3QAAASQAAAAFwAAACD/dwA9AAEAAAACAMRaaghUXw889QALA+gAAAAA3TwD/wAAAADnQbYRABn/9AJCAsYAAAAJAAIAAAAAAAB4nGNgZGBgYfz3loGBKYJBkkGMyYmBkQEVMAIAS3wCwXicY2BkYGBgZ9BhYGIAAUYGNAAABYcAOHicTcqhDYAwAAXR+79tQoNkgS6BQ+EIwSFQDIRiHhQLsQJBEBLOPHNEL9pJ4M0LML5qpVNbZdcpJwccAPFr6Keik8IcdV8QpeZ7HH0AhfAAyXMJNQJYACAAHwBGAFUALQAZAAB4nD3LIRJAUAAG4Y8nCKIDOAojilxU0ziNa/xmXrBlZ8OiRcGoaKo7Mwa9VmeyWG2OhL/2JG+e3Lly1u/nA6/6D9sAAAAAAAAAGgBNAGgAqAC6ALp4nB3QTS/DYBwA8P/zb2gaq2QvbVnY1j7SZq+kj7XoWBA1LGI2HIiwcBBCvERcjG/g4nvs3g8wJ44OThzdRxwosW/wyw8Q4gA4gR7w0AOgGpSnYRYmlGPkzflwNp5Pnv1Pof748IDej4u7fhMIuL9tjGILNIAuTc+PWsyMocLnOKp1S1JEZuYU2kovR2Zvr69vR1xTE0tCn5pNVCuVaiKr9gklUTPdgNdsetGMPaAqyXiocXB20AjFk4o6aGWiQGANAGfQAxGA8BINsiCzbcaFKRH3ajVu62n/47tO1i9f0fPvL778F/8ICGR/2xjDFqQ7NsOWZWZa+VHdMHJcRyorvK7/QyOyosQ4KdJNUttXxmRys1hemSgts7lUqHFYO6fO4Or0fHl8cYm56dBNYM4ymekW2XhAFIbYpLpTH2NMHykUhh1RFIbMKW33GAj0A2Cx8wkkSIM0r0pkvfaOOp7+3OHpwsIfNbZVJgAAeJyNzrFKA1EQRuEvJhpsUqawupWF4BKTwoCVWlkExMJiu0AuMbC4YTeKtj6Wz+NTWAnL3UUCgt2Zmf/MDIZyfb3BMXIS95x0/QMju8R9cx+JB858Jj409pX4yKlvt0pb7yoba092gqmJC5eCOzcWQpOqbGWCa4VC+GXUTRXVosqraCXr3HuF6E2wUHpWehCtvSgsVaYyM1ddvqXWa63zPe/v/WEv+dj8Vds085Au/uvKD4o4Nw8AAHicY2BmAIP/JQw2DAwMjAxoAAAnzgG0AAABAAMACAAKABAABf//AA8AAQAAAAwAAAAAAAAAAgABAAEABQABAAAAAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAAABAAAACgAsAC4AA0RGTFQAFGN5cmwAHmxhdG4AHgAEAAAAAP//AAAAAAAAAAAAAA==)}text{font-kerning:normal}.fb{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade 1s ease both}
+.rule{transform-origin:left center;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
+.pop{transform-origin:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}
+.bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s cubic-bezier(.5,0,.2,1) forwards}
+}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style><rect class="rule fb" x="0" y="30" width="800.0" height="2" fill="#EDE8DC" style="animation-delay:0.00s"/><g class="up" style="animation-delay:0.15s"><text x="0.0" y="58.0" font-family="PM" font-size="12" fill="#EDE8DC" text-anchor="start" letter-spacing="2">STACK</text></g></svg>
