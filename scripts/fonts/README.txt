@@ -1,2 +1,2 @@
-Barlow and Barlow Semi Condensed (Jeremy Tribby), SIL Open Font License 1.1.
-https://openfontlicense.org
+Hubot Sans and Mona Sans (GitHub), SIL Open Font License 1.1. Static cuts made
+from the variable fonts with fontTools.varLib.instancer.
